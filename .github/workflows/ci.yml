@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  FLUTTER_VERSION: "3.47.2"
+  FLUTTER_VERSION: "3.50.4"
 
 jobs:
   # Fastest feedback: formatting, lint, schema, secret scan, shellcheck,
@@ -31,7 +31,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version: "3.15.3"
 
       - name: Check Flutter version matches .tool-versions
         run: |
@@ -255,12 +255,27 @@ jobs:
   #     CODE_SIGNING_ALLOWED=NO
   compile-xcuitest-ios:
     name: Compile iOS XCUITest harness (no codesign)
-    runs-on: macos-latest
+    runs-on: xcode-27
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           submodules: recursive
+
+      - name: Select Xcode 27.3
+        run: |
+          set -euo pipefail
+          # The xcode-27 image defaults to Xcode 27.1. Select 27.3 explicitly.
+          if [ -d /Applications/Xcode_27.3.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.3.app
+          elif [ -d /Applications/Xcode_27.3_Release_Candidate.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.3_Release_Candidate.app
+          else
+            echo "::error::Xcode 27.3 is not installed on this runner"
+            exit 1
+          fi
+          xcodebuild -version
+          xcodebuild -version | grep -q 'Xcode 27.3'
 
       - name: Set up Flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -279,7 +294,7 @@ jobs:
       - name: Build liboqs xcframework (from submodule)
         run: ios/scripts/build_liboqs.sh
 
-      - name: Prepare iOS build (pods + Flutter artifacts)
+      - name: Prepare iOS build (Flutter artifacts)
         run: automation/scripts/retry.sh flutter build ios --simulator --debug
 
       - name: Compile Runner + RunnerUITests (build-for-testing, no codesign)
@@ -296,13 +311,28 @@ jobs:
   # on-demand (workflow_dispatch), not required PR gates.
   integration-ios:
     name: Integration tests (iOS simulator)
-    runs-on: macos-latest
+    runs-on: xcode-27
     if: github.event_name == 'workflow_dispatch'
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           submodules: recursive
+
+      - name: Select Xcode 27.3
+        run: |
+          set -euo pipefail
+          # The xcode-27 image defaults to Xcode 27.1. Select 27.3 explicitly.
+          if [ -d /Applications/Xcode_27.3.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.3.app
+          elif [ -d /Applications/Xcode_27.3_Release_Candidate.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.3_Release_Candidate.app
+          else
+            echo "::error::Xcode 27.3 is not installed on this runner"
+            exit 1
+          fi
+          xcodebuild -version
+          xcodebuild -version | grep -q 'Xcode 27.3'
 
       - name: Set up Flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -322,21 +352,45 @@ jobs:
         run: ios/scripts/build_liboqs.sh
 
       - name: Boot simulator
-        run: xcrun simctl boot "iPhone 15" || true
+        run: |
+          set -euo pipefail
+          # iPhone 15 is not installed on the xcode-27 image. Use a simulator
+          # the selected image actually ships.
+          if ! xcrun simctl list devices available | grep -F "iPhone 17"; then
+            echo "::error::iPhone 17 simulator is not installed on this runner"
+            xcrun simctl list devices available
+            exit 1
+          fi
+          xcrun simctl boot "iPhone 17" || true
 
       - name: Run integration tests on simulator
-        run: flutter test integration_test -d "iPhone 15"
+        run: flutter test integration_test -d "iPhone 17"
 
   # Release-mode iOS compile matching the unsigned IPA the release workflow
   # publishes. Gates every PR, like the Android release smoke above.
   build-smoke-ios:
     name: Build smoke (iOS release, no codesign)
-    runs-on: macos-latest
+    runs-on: xcode-27
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           submodules: recursive
+
+      - name: Select Xcode 27.3
+        run: |
+          set -euo pipefail
+          # The xcode-27 image defaults to Xcode 27.1. Select 27.3 explicitly.
+          if [ -d /Applications/Xcode_27.3.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.3.app
+          elif [ -d /Applications/Xcode_27.3_Release_Candidate.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.3_Release_Candidate.app
+          else
+            echo "::error::Xcode 27.3 is not installed on this runner"
+            exit 1
+          fi
+          xcodebuild -version
+          xcodebuild -version | grep -q 'Xcode 27.3'
 
       - name: Set up Flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -364,7 +418,7 @@ jobs:
       # Uses the same ios/scripts/embed_frida_gadget.sh the release calls.
       - name: Smoke the Frida gadget embed (no signing identity)
         env:
-          FRIDA_GADGET_VERSION: "17.2.17"
+          FRIDA_GADGET_VERSION: "17.32.2"
         run: |
           set -euo pipefail
           app="build/ios/iphoneos/Runner.app"
@@ -396,7 +450,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "26.15.1"
 
       - name: Install locked dependencies
         run: npm ci

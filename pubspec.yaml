@@ -7,7 +7,7 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.13.0
+  sdk: ^3.14.0
 
 # Runtime dependencies. State management is deliberately kept simple (provider)
 # so the vulnerable code paths stay easy to read and audit during training.
@@ -24,7 +24,7 @@ dependencies:
   # hazard-amber accent, severity color scale, Inter + JetBrains Mono type).
   # google_fonts pulls Inter (UI/body) and JetBrains Mono (technical data)
   # without bundling binaries. See lib/core/theme/.
-  google_fonts: ^6.2.1
+  google_fonts: ^8.2.1
 
   # Insecure-by-demo storage. shared_preferences backs the plaintext storage
   # vulns; path_provider exposes app dirs for temp-file / backup leakage demos.

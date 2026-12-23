@@ -219,7 +219,7 @@ you edit them in the file below:
 ### Bumping coupled versions
 
 - **AGP:** change `agp` in the catalog, then set the matching Gradle version in
-  **both** wrapper files (AGP 9.1 needs Gradle 9.3.1; see the
+  **both** wrapper files (AGP 9.3.1 needs Gradle 9.5.0; see the
   [AGP/Gradle table](https://developer.android.com/build/releases/about-agp)),
   update the `gradle` key to match, and confirm the AGP is within what the pinned
   Flutter supports.

@@ -33,7 +33,8 @@ disableKinds = ["taxonomy", "term"]
   collapsibleMenu = true
   alwaysopen = false
 
-  externalLinkTarget = "_blank"
+  [params.link]
+    externalTarget = "_blank"
 
   sidebarmenus = [
     { type = "page", identifier = "main", disableTitle = true, pageRef = "/" },

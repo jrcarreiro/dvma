@@ -196,8 +196,8 @@ kotlin {
 //     provider so GetCredentialRequest with a PublicKeyCredential option is a
 //     genuine request, not a stub.
 dependencies {
-    implementation("androidx.credentials:credentials:1.3.0")
-    implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
+    implementation("androidx.credentials:credentials:1.6.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.6.0")
 }
 
 // Espresso/UiAutomator instrumentation deps - only pulled in when the opt-in

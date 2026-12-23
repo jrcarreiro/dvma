@@ -16,7 +16,7 @@ set -euo pipefail
 base="${1:?usage: embed_frida_gadget.sh <base.ipa> [output.ipa] [identity]}"
 out="${2:-${base%.ipa}-frida.ipa}"
 identity="${3:-}"
-gadget_version="${FRIDA_GADGET_VERSION:-17.2.17}"
+gadget_version="${FRIDA_GADGET_VERSION:-17.32.2}"
 
 [ -f "$base" ] || { echo "::error::base IPA not found: $base" >&2; exit 1; }
 

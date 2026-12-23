@@ -13,7 +13,7 @@ permissions:
   contents: write # needed to create the GitHub Release and upload assets
 
 env:
-  FLUTTER_VERSION: "3.47.2"
+  FLUTTER_VERSION: "3.50.4"
 
 jobs:
   # Android: build + sign a release APK and AAB, attach to the GitHub Release.
@@ -124,12 +124,27 @@ jobs:
   # Developer account and its cert/profile. See ci-and-releases.md.
   release-ios:
     name: Build & sign iOS (.ipa)
-    runs-on: macos-latest
+    runs-on: xcode-27
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           submodules: recursive
+
+      - name: Select Xcode 27.3
+        run: |
+          set -euo pipefail
+          # The xcode-27 image defaults to Xcode 27.1. Select 27.3 explicitly.
+          if [ -d /Applications/Xcode_27.3.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.3.app
+          elif [ -d /Applications/Xcode_27.3_Release_Candidate.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.3_Release_Candidate.app
+          else
+            echo "::error::Xcode 27.3 is not installed on this runner"
+            exit 1
+          fi
+          xcodebuild -version
+          xcodebuild -version | grep -q 'Xcode 27.3'
 
       - name: Check for Apple signing secrets
         id: gate
@@ -249,7 +264,7 @@ jobs:
         # jailbreaking the device. The embed itself must succeed (CI smoke runs
         # the same path on every PR); only a genuinely absent base IPA is a skip.
         env:
-          FRIDA_GADGET_VERSION: "17.2.17"
+          FRIDA_GADGET_VERSION: "17.32.2"
         run: |
           set -euo pipefail
           version=$(sed -n 's/^version:[[:space:]]*\([0-9][0-9.]*\).*/\1/p' pubspec.yaml)

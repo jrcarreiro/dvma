@@ -8,10 +8,13 @@ End-to-end, from a fresh clone to the app running on a plugged-in iPhone.
 inject the DVMA flavor via `--dart-define-from-file`, so they're the correct
 entry point (a bare Xcode build won't wire the flavor).
 
-0. Prereqs (one-time): `flutter doctor` green for iOS (full Xcode + CocoaPods),
-   **CMake** (`brew install cmake`, used to build liboqs for the quantum
-   modules), iPhone Developer Mode ON (Settings ▸ Privacy & Security) and
-   trusted over USB, and your Team ID set once (see [Finding your Team ID](/getting-started/prerequisites/#ios-device-physical)). Then clone and
+0. Prereqs (one-time): `flutter doctor` green for iOS on an Apple-silicon Mac
+   with Xcode 27.3. Flutter 3.50 uses Swift Package Manager by default;
+   CocoaPods 1.17.0 remains the fallback if a plugin has no SwiftPM support.
+   Also install **CMake** (`brew install cmake`, used to build liboqs for the
+   quantum modules), turn iPhone Developer Mode ON (Settings ▸ Privacy &
+   Security), trust the device over USB, and set your Team ID once (see
+   [Finding your Team ID](/getting-started/prerequisites/#ios-device-physical)). Then clone and
    generate.
 
    ```sh

@@ -27,7 +27,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version: "3.15.3"
 
       - name: Install Python dependencies
         run: pip install pyyaml
@@ -48,7 +48,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3
         with:
-          hugo-version: "0.165.0"
+          hugo-version: "0.173.0"
           extended: true
 
       - name: Verify theme submodule

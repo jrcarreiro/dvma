@@ -16,10 +16,10 @@
 
 [versions]
 # Android Gradle Plugin. Paired Gradle version (wrapper) is noted for reference:
-agp = "9.1.0"
+agp = "9.3.1"
 # Gradle wrapper version that pairs with the AGP above (kept in wrapper files).
-gradle = "9.3.1"
-kotlin = "2.4.0"
+gradle = "9.5.0"
+kotlin = "2.4.20"
 
 # SDK levels. minSdk/targetSdk for the Flutter host come from Flutter's vended
 # defaults; the companion pins them explicitly to these values.
@@ -44,7 +44,10 @@ androidxTestUiautomator = "2.2.0"
 androidxTestEspresso = "3.3.0"
 
 # Companion attacker runtime deps.
-androidxCoreKtx = "1.13.1"
+# 1.19.0 and 1.20.0 require compileSdk 37. compileSdk stays 36 so exported-
+# component and cleartext training behavior does not change. 1.18.0 is the last
+# core-ktx line that compiles against API 36.
+androidxCoreKtx = "1.18.0"
 androidxAppcompat = "1.8.0"
 
 [libraries]

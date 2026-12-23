@@ -206,7 +206,7 @@ npm install                 # WebdriverIO + reporters (from package.json)
 npm i -g appium
 appium driver install uiautomator2
 appium driver install xcuitest
-appium driver install --source=npm appium-flutter-driver
+appium driver install --source=npm appium-flutter-driver@4.7.0
 
 # Start the Appium server in another terminal:
 appium

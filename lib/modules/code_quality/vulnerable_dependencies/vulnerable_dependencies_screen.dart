@@ -21,14 +21,14 @@ class _VulnerableDependenciesScreenState
     extends State<VulnerableDependenciesScreen> {
   // A real, resolvable direct dependency that is genuinely outdated in this
   // project's pubspec.lock. `dart_jsonwebtoken` is pinned to a version a full
-  // major behind the latest (2.17.0 vs 3.4.1). `dart pub outdated` lists it as
+  // major behind the latest (2.17.0 vs 3.4.2). `dart pub outdated` lists it as
   // outdated, and because it is a JWT verification library, running behind on
   // it is a real security-relevant supply-chain exposure. Keep in sync with
   // pubspec.yaml. (We deliberately do not pin an artificial CVE'd package that
   // would break dependency resolution against image/flutter_launcher_icons.)
   static const String _depName = 'dart_jsonwebtoken';
   static const String _depVersion = '2.17.0';
-  static const String _latestVersion = '3.4.1';
+  static const String _latestVersion = '3.4.2';
   static const List<Map<String, String>> _deps = [
     {
       'name': _depName,
@@ -41,7 +41,7 @@ class _VulnerableDependenciesScreenState
     {
       'name': 'app_links',
       'version': '6.4.1',
-      'cve': 'outdated (latest 7.2.1)',
+      'cve': 'outdated (latest 7.2.2)',
       'issue': 'deep-link handling library behind current release',
     },
   ];

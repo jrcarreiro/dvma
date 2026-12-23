@@ -1,5 +1,5 @@
-DVMA targets the **latest stable Flutter** (developed against 3.47.x, Dart
-3.13+). You only need the Android SDK / Xcode to build device binaries, you can
+DVMA targets the **latest stable Flutter** (developed against 3.50.x, Dart
+3.14+). You only need the Android SDK / Xcode to build device binaries, you can
 run `flutter analyze`/`flutter test` and the web preview without them.
 
 <details open>

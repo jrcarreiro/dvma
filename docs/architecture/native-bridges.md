@@ -75,7 +75,7 @@ Two independent real providers answer the same channel, so a module can show
 
 | Provider | Methods | Availability | Where |
 | --- | --- | --- | --- |
-| **liboqs** (Open Quantum Safe) | `mlKemExchange`, `mlDsaSignVerify` | Android (all), iOS 15+ | Vendored `liboqs` pinned to v0.16.0, minimal build (`KEM_ml_kem_768;SIG_ml_dsa_65`) |
+| **liboqs** (Open Quantum Safe) | `mlKemExchange`, `mlDsaSignVerify` | Android (all), iOS 15+ | Vendored `liboqs` pinned to v0.17.0, minimal build (`KEM_ml_kem_768;SIG_ml_dsa_65`) |
 | **Apple CryptoKit** | `mlKemExchangeCryptoKit`, `mlDsaSignVerifyCryptoKit` | iOS 26+ / macOS 26+ only | `MLKEM768` / `MLDSA65` in the system framework |
 
 CryptoKit on iOS < 26 returns an `error` map explaining the OS floor rather than

@@ -18,10 +18,11 @@ change. It never needs a certificate:
 
 - **Android:** `flutter build apk --debug` - an unsigned debug APK. Compiles the
   full app + Kotlin; catches tree-shake/resource/Gradle regressions.
-- **iOS:** `flutter build ios --no-codesign` - compiles the full app + Swift +
-  CocoaPods and **skips only the signing step**. This is the answer to "how do
-  I build iOS without a provisioning profile": you don't need one to *build*,
-  only to *install*.
+- **iOS:** `flutter build ios --no-codesign` - compiles the full app + Swift and
+  **skips only the signing step**. Flutter 3.50 resolves iOS plugins with Swift
+  Package Manager by default; CocoaPods 1.17.0 is the fallback when a plugin
+  has no SwiftPM support. This is the answer to "how do I build iOS without a
+  provisioning profile": you don't need one to *build*, only to *install*.
 
 > **A `--no-codesign` build is NOT installable.** It has no embedded
 > provisioning profile or entitlements, so it can't run on a real device and
@@ -38,10 +39,12 @@ change. It never needs a certificate:
 - **Android** builds on `ubuntu-latest`. (You *can* Dockerise an Android+Flutter
   build locally with e.g. `ghcr.io/cirruslabs/flutter:<version>`, but it is not
   needed for Actions.)
-- **iOS builds must run on `macos-latest`.** Xcode/CocoaPods signing requires
-  macOS, and Apple's licence forbids macOS in Docker/Linux - so iOS **cannot**
-  be containerised. macOS runners are slower/costlier, so the iOS jobs are
-  scoped to PRs (and on-demand for the heavier ones) rather than every push.
+- **iOS builds must run on `xcode-27` or `xcode-27-xlarge`, then select Xcode
+  27.3.** The `xcode-27` image defaults to Xcode 27.1. Xcode 27.3 requires an
+  Apple-silicon Mac. Apple's licence forbids macOS in Docker/Linux - so iOS
+  **cannot** be containerised. macOS runners are slower/costlier, so the iOS
+  jobs are scoped to PRs (and on-demand for the heavier ones) rather than every
+  push.
 
 ## Release mode - signed, installable artifacts on a tag
 
@@ -212,8 +215,9 @@ there's nothing to containerize:
 - **Android** runs on `ubuntu-latest` (Java 17 via `setup-java`, Flutter via the
   action). You *can* run an equivalent build locally in a Docker image like
   `ghcr.io/cirruslabs/flutter:<version>`, but it's not needed for Actions.
-- **iOS** runs on `macos-latest` and **cannot be containerized** - Xcode/CodeSign
-  need macOS, which Apple's license forbids in Docker/Linux.
+- **iOS** runs on `xcode-27` (or `xcode-27-xlarge`) with Xcode 27.3 selected and
+  **cannot be containerized** - Xcode/CodeSign need macOS, which Apple's
+  license forbids in Docker/Linux.
 
 ## Why release is gated
 
